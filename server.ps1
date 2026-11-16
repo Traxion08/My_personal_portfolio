@@ -1,6 +1,6 @@
 # Lightweight PowerShell Web Server for M Harikrishnan Portfolio
 $port = 8000
-$folder = "C:\Users\ADMIN\.gemini\antigravity\scratch\harikrishnan-portfolio"
+$folder = $PSScriptRoot
 
 # Stop any existing listeners on the same port just in case
 Get-Process -Name "powershell" -ErrorAction SilentlyContinue | Where-Object { $_.Id -ne $PID } | ForEach-Object {

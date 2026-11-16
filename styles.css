@@ -1175,6 +1175,17 @@ header {
     color: var(--text-primary);
 }
 
+.cd-text a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.cd-text a:hover {
+    color: var(--accent-teal);
+    text-decoration: underline;
+}
+
 .contact-socials {
     display: flex;
     gap: 15px;
