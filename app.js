@@ -77,12 +77,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Interactive AWS Cloud Cost Estimator Dashboard (Project 2 Showcase)
     initAwsCostEstimator();
 
-    // 6. Contact Form validation & Submission Mocking
+    // 6. Contact Form validation & Google Sheets Integration
     const contactForm = document.getElementById('contact-form');
     const formResponse = document.getElementById('form-response');
+    // Paste your deployed Google Apps Script Web App URL below:
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwCBSj8rrZsVQEhvpOWFV-1paFtD3si1ErIgKYcfym0o4qgUr8FQKI3M8mLxga7nqAT/exec';
 
     if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
+        contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
             const name = document.getElementById('cf-name').value.trim();
@@ -100,13 +102,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Simulate form submission to network API
-            showFormResponse('Sending message... Establishing connection to mail gateway...', 'loading');
-            
-            setTimeout(() => {
-                showFormResponse('SUCCESS: Message routed successfully. M Harikrishnan will receive your mail shortly.', 'success');
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+                showFormResponse('Google Sheet endpoint not configured yet. Deploy google-apps-script.gs as a Web App and paste the URL into app.js.', 'error');
+                return;
+            }
+
+            showFormResponse('Sending message... Recording your details...', 'loading');
+
+            try {
+                const formData = new FormData();
+                formData.append('timestamp', new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
+                formData.append('name', name);
+                formData.append('email', email);
+                formData.append('subject', subject);
+                formData.append('message', message);
+
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: formData
+                });
+
+                showFormResponse('SUCCESS: Your details and message have been saved. M Harikrishnan will contact you shortly.', 'success');
                 contactForm.reset();
-            }, 1800);
+            } catch (err) {
+                showFormResponse('ERROR: Could not submit message. Please try again or email hari44144@gmail.com directly.', 'error');
+            }
         });
     }
 
