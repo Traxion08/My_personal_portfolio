@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const contactForm = document.getElementById('contact-form');
     const formResponse = document.getElementById('form-response');
     // Paste your deployed Google Apps Script Web App URL below:
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwRuCiaT1qaJ60RL4Tc7_6cv7APhh0QhtcAXZbQ9oTjJZHQYJE8Z-DGztO6i3L1pUnI/exec';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzVACALeu1w4Zpz6JJoCYJZWtuDn05e2vSQx_SA-7dVIJIoIFqve-JgZMGxAxLzjEnr/exec';
 
     if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {

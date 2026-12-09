@@ -350,7 +350,7 @@ header {
 .hero-image-container {
     width: 320px;
     height: 320px;
-    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* Dynamic shape */
+    border-radius: 42% 58% 55% 45% / 45% 42% 58% 55%; /* Dynamic shape */
     background: linear-gradient(135deg, var(--accent-blue), var(--accent-teal));
     padding: 5px;
     box-shadow: 0 15px 35px rgba(2, 12, 27, 0.6), 0 0 30px rgba(0, 242, 254, 0.25);
@@ -362,6 +362,7 @@ header {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 8%;
     border-radius: inherit;
     filter: brightness(0.95) contrast(1.05);
 }
@@ -1350,10 +1351,10 @@ footer {
 
 @keyframes morphShape {
     0%, 100% {
-        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        border-radius: 42% 58% 55% 45% / 45% 42% 58% 55%;
     }
     50% {
-        border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+        border-radius: 55% 45% 42% 58% / 55% 58% 42% 45%;
     }
 }
 
