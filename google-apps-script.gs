@@ -8,6 +8,7 @@
 // 5. Copy the Web App URL and paste it into GOOGLE_SCRIPT_URL in app.js
 
 const SHEET_NAME = 'Sheet1';
+const NOTIFICATION_EMAIL = 'hari44144@gmail.com';
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -25,6 +26,31 @@ function doPost(e) {
     const message = params.message || '';
 
     sheet.appendRow([timestamp, name, email, subject, message]);
+
+    // Send instant email notification
+    if (NOTIFICATION_EMAIL) {
+      const emailSubject = `New Portfolio Enquiry: ${subject || 'No Subject'} (from ${name || 'Visitor'})`;
+      const emailBody = [
+        'You received a new enquiry from your portfolio contact form:',
+        '',
+        `Time: ${timestamp}`,
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Subject: ${subject}`,
+        '',
+        'Message:',
+        message,
+        '',
+        `View Google Sheet: ${ss.getUrl()}`
+      ].join('\n');
+
+      MailApp.sendEmail({
+        to: NOTIFICATION_EMAIL,
+        replyTo: email || NOTIFICATION_EMAIL,
+        subject: emailSubject,
+        body: emailBody
+      });
+    }
 
     return ContentService
       .createTextOutput(JSON.stringify({ result: 'success', row: sheet.getLastRow() }))
